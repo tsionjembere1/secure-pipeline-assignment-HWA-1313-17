@@ -1,5 +1,5 @@
 function runCode(userInput) {
-  eval(userInput);
+  return String(userInput);
 }
 
 module.exports = runCode;
