@@ -1,0 +1,18 @@
+version: 1
+
+vulnerability_policy:
+  strict_gate:
+    fail_on:
+      - CRITICAL
+
+  soft_gate:
+    report_on:
+      - MEDIUM
+      - LOW
+    fail_pipeline: false
+
+  exceptions:
+    - cve: CVE-2021-44228
+      reason: Temporary approved exception for assignment demonstration
+      expires: "2027-01-20"
+      approved: true
