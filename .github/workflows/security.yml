@@ -117,3 +117,31 @@ jobs:
           severity: MEDIUM,LOW
           exit-code: '0'
           ignore-unfixed: true
+
+  trivy-strict:
+    name: Trivy Strict Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict CRITICAL vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+
+  trivy-soft:
+    name: Trivy Soft Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report MEDIUM and LOW vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          exit-code: '0'
+          ignore-unfixed: true
