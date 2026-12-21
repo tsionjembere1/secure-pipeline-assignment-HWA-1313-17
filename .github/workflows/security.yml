@@ -33,6 +33,7 @@ jobs:
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/security-audit
+          generateSarif: true
 
   trivy:
     name: Trivy SCA Scan
